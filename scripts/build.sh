@@ -174,13 +174,7 @@ fi
 
 iso_sum="$(sha256sum "$iso" | cut -d' ' -f1)"
 cd "$repo_root/packer"
-# The plugin index at releases.hashicorp.com fails now and then; packer then
-# falls back to GitHub, which has no recent release of the plugin (404).
-for try in 1 2 3 4 5; do
-  packer init . && break
-  [ "$try" -lt 5 ] || { echo "packer init failed 5 times" >&2; exit 1; }
-  sleep $((try * 10))
-done
+"$repo_root/scripts/packer-init.sh"
 packer validate -var "iso_path=$iso" -var "setup_dir=$setup" -var "edition=$edition" \
   -var "firmware=$firmware" "${ovmf_args[@]}" .
 if [ "$prepare_only" = "true" ]; then
