@@ -32,10 +32,9 @@ jobs:
         run: packer fmt -check -diff .
 
       - name: packer init
-        working-directory: packer
         env:
           PACKER_GITHUB_API_TOKEN: ${{ github.token }}
-        run: packer init .
+        run: scripts/packer-init.sh
 
       - name: packer validate (every edition and firmware)
         working-directory: packer

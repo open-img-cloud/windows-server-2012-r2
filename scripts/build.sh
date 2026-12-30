@@ -174,7 +174,7 @@ fi
 
 iso_sum="$(sha256sum "$iso" | cut -d' ' -f1)"
 cd "$repo_root/packer"
-packer init .
+"$repo_root/scripts/packer-init.sh"
 packer validate -var "iso_path=$iso" -var "setup_dir=$setup" -var "edition=$edition" \
   -var "firmware=$firmware" "${ovmf_args[@]}" .
 if [ "$prepare_only" = "true" ]; then
